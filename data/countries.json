@@ -1,0 +1,1757 @@
+[
+  {
+    "id": "afg",
+    "code": "af",
+    "name": "Afganistán",
+    "capital": "Kabul",
+    "continent": "Asia",
+    "flag": "af",
+    "note": ""
+  },
+  {
+    "id": "alb",
+    "code": "al",
+    "name": "Albania",
+    "capital": "Tirana",
+    "continent": "Europe",
+    "flag": "al",
+    "note": ""
+  },
+  {
+    "id": "deu",
+    "code": "de",
+    "name": "Alemania",
+    "capital": "Berlín",
+    "continent": "Europe",
+    "flag": "de",
+    "note": ""
+  },
+  {
+    "id": "and",
+    "code": "ad",
+    "name": "Andorra",
+    "capital": "Andorra la Vieja",
+    "continent": "Europe",
+    "flag": "ad",
+    "note": ""
+  },
+  {
+    "id": "ago",
+    "code": "ao",
+    "name": "Angola",
+    "capital": "Luanda",
+    "continent": "Africa",
+    "flag": "ao",
+    "note": ""
+  },
+  {
+    "id": "atg",
+    "code": "ag",
+    "name": "Antigua y Barbuda",
+    "capital": "Saint John",
+    "continent": "America",
+    "flag": "ag",
+    "note": ""
+  },
+  {
+    "id": "sau",
+    "code": "sa",
+    "name": "Arabia Saudita",
+    "capital": "Riad",
+    "continent": "Asia",
+    "flag": "sa",
+    "note": ""
+  },
+  {
+    "id": "dza",
+    "code": "dz",
+    "name": "Argelia",
+    "capital": "Argel",
+    "continent": "Africa",
+    "flag": "dz",
+    "note": ""
+  },
+  {
+    "id": "arg",
+    "code": "ar",
+    "name": "Argentina",
+    "capital": "Buenos Aires",
+    "continent": "America",
+    "flag": "ar",
+    "note": ""
+  },
+  {
+    "id": "arm",
+    "code": "am",
+    "name": "Armenia",
+    "capital": "Ereván",
+    "continent": "Asia",
+    "flag": "am",
+    "note": ""
+  },
+  {
+    "id": "aus",
+    "code": "au",
+    "name": "Australia",
+    "capital": "Camberra",
+    "continent": "Oceania",
+    "flag": "au",
+    "note": ""
+  },
+  {
+    "id": "aut",
+    "code": "at",
+    "name": "Austria",
+    "capital": "Viena",
+    "continent": "Europe",
+    "flag": "at",
+    "note": ""
+  },
+  {
+    "id": "aze",
+    "code": "az",
+    "name": "Azerbaiyán",
+    "capital": "Bakú",
+    "continent": "Asia",
+    "flag": "az",
+    "note": ""
+  },
+  {
+    "id": "bhs",
+    "code": "bs",
+    "name": "Bahamas",
+    "capital": "Nasáu",
+    "continent": "America",
+    "flag": "bs",
+    "note": ""
+  },
+  {
+    "id": "bgd",
+    "code": "bd",
+    "name": "Bangladés",
+    "capital": "Daca",
+    "continent": "Asia",
+    "flag": "bd",
+    "note": ""
+  },
+  {
+    "id": "brb",
+    "code": "bb",
+    "name": "Barbados",
+    "capital": "Bridgetown",
+    "continent": "America",
+    "flag": "bb",
+    "note": ""
+  },
+  {
+    "id": "bhr",
+    "code": "bh",
+    "name": "Baréin",
+    "capital": "Manama",
+    "continent": "Asia",
+    "flag": "bh",
+    "note": ""
+  },
+  {
+    "id": "bel",
+    "code": "be",
+    "name": "Bélgica",
+    "capital": "Bruselas",
+    "continent": "Europe",
+    "flag": "be",
+    "note": ""
+  },
+  {
+    "id": "blz",
+    "code": "bz",
+    "name": "Belice",
+    "capital": "Belmopán",
+    "continent": "America",
+    "flag": "bz",
+    "note": ""
+  },
+  {
+    "id": "ben",
+    "code": "bj",
+    "name": "Benín",
+    "capital": "Porto-Novo",
+    "continent": "Africa",
+    "flag": "bj",
+    "note": "Porto-Novo es la capital; Cotonú es la sede del gobierno."
+  },
+  {
+    "id": "blr",
+    "code": "by",
+    "name": "Bielorrusia",
+    "capital": "Minsk",
+    "continent": "Europe",
+    "flag": "by",
+    "note": ""
+  },
+  {
+    "id": "mmr",
+    "code": "mm",
+    "name": "Birmania",
+    "capital": "Naipyidó",
+    "continent": "Asia",
+    "flag": "mm",
+    "note": ""
+  },
+  {
+    "id": "bol",
+    "code": "bo",
+    "name": "Bolivia",
+    "capital": "Sucre",
+    "continent": "America",
+    "flag": "bo",
+    "note": "Sucre es la capital constitucional; La Paz es la sede del gobierno."
+  },
+  {
+    "id": "bih",
+    "code": "ba",
+    "name": "Bosnia y Herzegovina",
+    "capital": "Sarajevo",
+    "continent": "Europe",
+    "flag": "ba",
+    "note": ""
+  },
+  {
+    "id": "bwa",
+    "code": "bw",
+    "name": "Botsuana",
+    "capital": "Gaborone",
+    "continent": "Africa",
+    "flag": "bw",
+    "note": ""
+  },
+  {
+    "id": "bra",
+    "code": "br",
+    "name": "Brasil",
+    "capital": "Brasilia",
+    "continent": "America",
+    "flag": "br",
+    "note": ""
+  },
+  {
+    "id": "brn",
+    "code": "bn",
+    "name": "Brunéi",
+    "capital": "Bandar Seri Begawan",
+    "continent": "Asia",
+    "flag": "bn",
+    "note": ""
+  },
+  {
+    "id": "bgr",
+    "code": "bg",
+    "name": "Bulgaria",
+    "capital": "Sofía",
+    "continent": "Europe",
+    "flag": "bg",
+    "note": ""
+  },
+  {
+    "id": "bfa",
+    "code": "bf",
+    "name": "Burkina Faso",
+    "capital": "Uagadugú",
+    "continent": "Africa",
+    "flag": "bf",
+    "note": ""
+  },
+  {
+    "id": "bdi",
+    "code": "bi",
+    "name": "Burundi",
+    "capital": "Gitega",
+    "continent": "Africa",
+    "flag": "bi",
+    "note": "Gitega es la capital política; Buyumbura sigue siendo una sede institucional importante."
+  },
+  {
+    "id": "btn",
+    "code": "bt",
+    "name": "Bután",
+    "capital": "Timbu",
+    "continent": "Asia",
+    "flag": "bt",
+    "note": ""
+  },
+  {
+    "id": "cpv",
+    "code": "cv",
+    "name": "Cabo Verde",
+    "capital": "Praia",
+    "continent": "Africa",
+    "flag": "cv",
+    "note": ""
+  },
+  {
+    "id": "khm",
+    "code": "kh",
+    "name": "Camboya",
+    "capital": "Nom Pen",
+    "continent": "Asia",
+    "flag": "kh",
+    "note": ""
+  },
+  {
+    "id": "cmr",
+    "code": "cm",
+    "name": "Camerún",
+    "capital": "Yaundé",
+    "continent": "Africa",
+    "flag": "cm",
+    "note": ""
+  },
+  {
+    "id": "can",
+    "code": "ca",
+    "name": "Canadá",
+    "capital": "Ottawa",
+    "continent": "America",
+    "flag": "ca",
+    "note": ""
+  },
+  {
+    "id": "qat",
+    "code": "qa",
+    "name": "Catar",
+    "capital": "Doha",
+    "continent": "Asia",
+    "flag": "qa",
+    "note": ""
+  },
+  {
+    "id": "caf",
+    "code": "cf",
+    "name": "República Centroafricana",
+    "capital": "Bangui",
+    "continent": "Africa",
+    "flag": "cf",
+    "note": ""
+  },
+  {
+    "id": "tcd",
+    "code": "td",
+    "name": "Chad",
+    "capital": "Yamena",
+    "continent": "Africa",
+    "flag": "td",
+    "note": ""
+  },
+  {
+    "id": "cze",
+    "code": "cz",
+    "name": "República Checa",
+    "capital": "Praga",
+    "continent": "Europe",
+    "flag": "cz",
+    "note": ""
+  },
+  {
+    "id": "chl",
+    "code": "cl",
+    "name": "Chile",
+    "capital": "Santiago",
+    "continent": "America",
+    "flag": "cl",
+    "note": ""
+  },
+  {
+    "id": "chn",
+    "code": "cn",
+    "name": "China",
+    "capital": "Pekín",
+    "continent": "Asia",
+    "flag": "cn",
+    "note": ""
+  },
+  {
+    "id": "cyp",
+    "code": "cy",
+    "name": "Chipre",
+    "capital": "Nicosia",
+    "continent": "Europe",
+    "flag": "cy",
+    "note": ""
+  },
+  {
+    "id": "col",
+    "code": "co",
+    "name": "Colombia",
+    "capital": "Bogotá",
+    "continent": "America",
+    "flag": "co",
+    "note": ""
+  },
+  {
+    "id": "com",
+    "code": "km",
+    "name": "Comoras",
+    "capital": "Moroni",
+    "continent": "Africa",
+    "flag": "km",
+    "note": ""
+  },
+  {
+    "id": "cog",
+    "code": "cg",
+    "name": "República del Congo",
+    "capital": "Brazzaville",
+    "continent": "Africa",
+    "flag": "cg",
+    "note": ""
+  },
+  {
+    "id": "cod",
+    "code": "cd",
+    "name": "República Democrática del Congo",
+    "capital": "Kinsasa",
+    "continent": "Africa",
+    "flag": "cd",
+    "note": ""
+  },
+  {
+    "id": "prk",
+    "code": "kp",
+    "name": "Corea del Norte",
+    "capital": "Pionyang",
+    "continent": "Asia",
+    "flag": "kp",
+    "note": ""
+  },
+  {
+    "id": "kor",
+    "code": "kr",
+    "name": "Corea del Sur",
+    "capital": "Seúl",
+    "continent": "Asia",
+    "flag": "kr",
+    "note": ""
+  },
+  {
+    "id": "civ",
+    "code": "ci",
+    "name": "Costa de Marfil",
+    "capital": "Yamusukro",
+    "continent": "Africa",
+    "flag": "ci",
+    "note": "Yamusukro es la capital designada; muchos organismos oficiales siguen en Abiyán."
+  },
+  {
+    "id": "cri",
+    "code": "cr",
+    "name": "Costa Rica",
+    "capital": "San José",
+    "continent": "America",
+    "flag": "cr",
+    "note": ""
+  },
+  {
+    "id": "hrv",
+    "code": "hr",
+    "name": "Croacia",
+    "capital": "Zagreb",
+    "continent": "Europe",
+    "flag": "hr",
+    "note": ""
+  },
+  {
+    "id": "cub",
+    "code": "cu",
+    "name": "Cuba",
+    "capital": "La Habana",
+    "continent": "America",
+    "flag": "cu",
+    "note": ""
+  },
+  {
+    "id": "dnk",
+    "code": "dk",
+    "name": "Dinamarca",
+    "capital": "Copenhague",
+    "continent": "Europe",
+    "flag": "dk",
+    "note": ""
+  },
+  {
+    "id": "dma",
+    "code": "dm",
+    "name": "Dominica",
+    "capital": "Roseau",
+    "continent": "America",
+    "flag": "dm",
+    "note": ""
+  },
+  {
+    "id": "dom",
+    "code": "do",
+    "name": "República Dominicana",
+    "capital": "Santo Domingo",
+    "continent": "America",
+    "flag": "do",
+    "note": ""
+  },
+  {
+    "id": "ecu",
+    "code": "ec",
+    "name": "Ecuador",
+    "capital": "Quito",
+    "continent": "America",
+    "flag": "ec",
+    "note": ""
+  },
+  {
+    "id": "egy",
+    "code": "eg",
+    "name": "Egipto",
+    "capital": "El Cairo",
+    "continent": "Africa",
+    "flag": "eg",
+    "note": ""
+  },
+  {
+    "id": "slv",
+    "code": "sv",
+    "name": "El Salvador",
+    "capital": "San Salvador",
+    "continent": "America",
+    "flag": "sv",
+    "note": ""
+  },
+  {
+    "id": "are",
+    "code": "ae",
+    "name": "Emiratos Árabes Unidos",
+    "capital": "Abu Dabi",
+    "continent": "Asia",
+    "flag": "ae",
+    "note": ""
+  },
+  {
+    "id": "eri",
+    "code": "er",
+    "name": "Eritrea",
+    "capital": "Asmara",
+    "continent": "Africa",
+    "flag": "er",
+    "note": ""
+  },
+  {
+    "id": "svk",
+    "code": "sk",
+    "name": "Eslovaquia",
+    "capital": "Bratislava",
+    "continent": "Europe",
+    "flag": "sk",
+    "note": ""
+  },
+  {
+    "id": "svn",
+    "code": "si",
+    "name": "Eslovenia",
+    "capital": "Liubliana",
+    "continent": "Europe",
+    "flag": "si",
+    "note": ""
+  },
+  {
+    "id": "esp",
+    "code": "es",
+    "name": "España",
+    "capital": "Madrid",
+    "continent": "Europe",
+    "flag": "es",
+    "note": ""
+  },
+  {
+    "id": "usa",
+    "code": "us",
+    "name": "Estados Unidos",
+    "capital": "Washington D. C.",
+    "continent": "America",
+    "flag": "us",
+    "note": ""
+  },
+  {
+    "id": "est",
+    "code": "ee",
+    "name": "Estonia",
+    "capital": "Tallin",
+    "continent": "Europe",
+    "flag": "ee",
+    "note": ""
+  },
+  {
+    "id": "eth",
+    "code": "et",
+    "name": "Etiopía",
+    "capital": "Adís Abeba",
+    "continent": "Africa",
+    "flag": "et",
+    "note": ""
+  },
+  {
+    "id": "phl",
+    "code": "ph",
+    "name": "Filipinas",
+    "capital": "Manila",
+    "continent": "Asia",
+    "flag": "ph",
+    "note": ""
+  },
+  {
+    "id": "fin",
+    "code": "fi",
+    "name": "Finlandia",
+    "capital": "Helsinki",
+    "continent": "Europe",
+    "flag": "fi",
+    "note": ""
+  },
+  {
+    "id": "fji",
+    "code": "fj",
+    "name": "Fiyi",
+    "capital": "Suva",
+    "continent": "Oceania",
+    "flag": "fj",
+    "note": ""
+  },
+  {
+    "id": "fra",
+    "code": "fr",
+    "name": "Francia",
+    "capital": "París",
+    "continent": "Europe",
+    "flag": "fr",
+    "note": ""
+  },
+  {
+    "id": "gab",
+    "code": "ga",
+    "name": "Gabón",
+    "capital": "Libreville",
+    "continent": "Africa",
+    "flag": "ga",
+    "note": ""
+  },
+  {
+    "id": "gmb",
+    "code": "gm",
+    "name": "Gambia",
+    "capital": "Banjul",
+    "continent": "Africa",
+    "flag": "gm",
+    "note": ""
+  },
+  {
+    "id": "geo",
+    "code": "ge",
+    "name": "Georgia",
+    "capital": "Tiflis",
+    "continent": "Asia",
+    "flag": "ge",
+    "note": ""
+  },
+  {
+    "id": "gha",
+    "code": "gh",
+    "name": "Ghana",
+    "capital": "Acra",
+    "continent": "Africa",
+    "flag": "gh",
+    "note": ""
+  },
+  {
+    "id": "grd",
+    "code": "gd",
+    "name": "Granada",
+    "capital": "Saint George",
+    "continent": "America",
+    "flag": "gd",
+    "note": ""
+  },
+  {
+    "id": "grc",
+    "code": "gr",
+    "name": "Grecia",
+    "capital": "Atenas",
+    "continent": "Europe",
+    "flag": "gr",
+    "note": ""
+  },
+  {
+    "id": "gtm",
+    "code": "gt",
+    "name": "Guatemala",
+    "capital": "Ciudad de Guatemala",
+    "continent": "America",
+    "flag": "gt",
+    "note": ""
+  },
+  {
+    "id": "gin",
+    "code": "gn",
+    "name": "Guinea",
+    "capital": "Conakri",
+    "continent": "Africa",
+    "flag": "gn",
+    "note": ""
+  },
+  {
+    "id": "gnb",
+    "code": "gw",
+    "name": "Guinea-Bisáu",
+    "capital": "Bisáu",
+    "continent": "Africa",
+    "flag": "gw",
+    "note": ""
+  },
+  {
+    "id": "gnq",
+    "code": "gq",
+    "name": "Guinea Ecuatorial",
+    "capital": "Ciudad de la Paz",
+    "continent": "Africa",
+    "flag": "gq",
+    "note": ""
+  },
+  {
+    "id": "guy",
+    "code": "gy",
+    "name": "Guyana",
+    "capital": "Georgetown",
+    "continent": "America",
+    "flag": "gy",
+    "note": ""
+  },
+  {
+    "id": "hti",
+    "code": "ht",
+    "name": "Haití",
+    "capital": "Puerto Príncipe",
+    "continent": "America",
+    "flag": "ht",
+    "note": ""
+  },
+  {
+    "id": "hnd",
+    "code": "hn",
+    "name": "Honduras",
+    "capital": "Tegucigalpa",
+    "continent": "America",
+    "flag": "hn",
+    "note": "La capital está constituida junto con Comayagüela."
+  },
+  {
+    "id": "hun",
+    "code": "hu",
+    "name": "Hungría",
+    "capital": "Budapest",
+    "continent": "Europe",
+    "flag": "hu",
+    "note": ""
+  },
+  {
+    "id": "ind",
+    "code": "in",
+    "name": "India",
+    "capital": "Nueva Delhi",
+    "continent": "Asia",
+    "flag": "in",
+    "note": ""
+  },
+  {
+    "id": "idn",
+    "code": "id",
+    "name": "Indonesia",
+    "capital": "Yakarta",
+    "continent": "Asia",
+    "flag": "id",
+    "note": "La lista de referencia indica el traslado progresivo de la sede del gobierno a Nusantara."
+  },
+  {
+    "id": "irq",
+    "code": "iq",
+    "name": "Irak",
+    "capital": "Bagdad",
+    "continent": "Asia",
+    "flag": "iq",
+    "note": ""
+  },
+  {
+    "id": "irn",
+    "code": "ir",
+    "name": "Irán",
+    "capital": "Teherán",
+    "continent": "Asia",
+    "flag": "ir",
+    "note": ""
+  },
+  {
+    "id": "irl",
+    "code": "ie",
+    "name": "Irlanda",
+    "capital": "Dublín",
+    "continent": "Europe",
+    "flag": "ie",
+    "note": ""
+  },
+  {
+    "id": "isl",
+    "code": "is",
+    "name": "Islandia",
+    "capital": "Reikiavik",
+    "continent": "Europe",
+    "flag": "is",
+    "note": ""
+  },
+  {
+    "id": "isr",
+    "code": "il",
+    "name": "Israel",
+    "capital": "Jerusalén",
+    "continent": "Asia",
+    "flag": "il",
+    "note": "La capital indicada por la lista es Jerusalén; la nota de la fuente recoge la controversia internacional y la ubicación de la mayoría de embajadas en Tel Aviv."
+  },
+  {
+    "id": "ita",
+    "code": "it",
+    "name": "Italia",
+    "capital": "Roma",
+    "continent": "Europe",
+    "flag": "it",
+    "note": ""
+  },
+  {
+    "id": "jam",
+    "code": "jm",
+    "name": "Jamaica",
+    "capital": "Kingston",
+    "continent": "America",
+    "flag": "jm",
+    "note": ""
+  },
+  {
+    "id": "jpn",
+    "code": "jp",
+    "name": "Japón",
+    "capital": "Tokio",
+    "continent": "Asia",
+    "flag": "jp",
+    "note": ""
+  },
+  {
+    "id": "jor",
+    "code": "jo",
+    "name": "Jordania",
+    "capital": "Amán",
+    "continent": "Asia",
+    "flag": "jo",
+    "note": ""
+  },
+  {
+    "id": "kaz",
+    "code": "kz",
+    "name": "Kazajistán",
+    "capital": "Astaná",
+    "continent": "Asia",
+    "flag": "kz",
+    "note": ""
+  },
+  {
+    "id": "ken",
+    "code": "ke",
+    "name": "Kenia",
+    "capital": "Nairobi",
+    "continent": "Africa",
+    "flag": "ke",
+    "note": ""
+  },
+  {
+    "id": "kgz",
+    "code": "kg",
+    "name": "Kirguistán",
+    "capital": "Biskek",
+    "continent": "Asia",
+    "flag": "kg",
+    "note": ""
+  },
+  {
+    "id": "kir",
+    "code": "ki",
+    "name": "Kiribati",
+    "capital": "Tarawa",
+    "continent": "Oceania",
+    "flag": "ki",
+    "note": ""
+  },
+  {
+    "id": "kwt",
+    "code": "kw",
+    "name": "Kuwait",
+    "capital": "Ciudad de Kuwait",
+    "continent": "Asia",
+    "flag": "kw",
+    "note": ""
+  },
+  {
+    "id": "lao",
+    "code": "la",
+    "name": "Laos",
+    "capital": "Vientián",
+    "continent": "Asia",
+    "flag": "la",
+    "note": ""
+  },
+  {
+    "id": "lso",
+    "code": "ls",
+    "name": "Lesoto",
+    "capital": "Maseru",
+    "continent": "Africa",
+    "flag": "ls",
+    "note": ""
+  },
+  {
+    "id": "lva",
+    "code": "lv",
+    "name": "Letonia",
+    "capital": "Riga",
+    "continent": "Europe",
+    "flag": "lv",
+    "note": ""
+  },
+  {
+    "id": "lbn",
+    "code": "lb",
+    "name": "Líbano",
+    "capital": "Beirut",
+    "continent": "Asia",
+    "flag": "lb",
+    "note": ""
+  },
+  {
+    "id": "lbr",
+    "code": "lr",
+    "name": "Liberia",
+    "capital": "Monrovia",
+    "continent": "Africa",
+    "flag": "lr",
+    "note": ""
+  },
+  {
+    "id": "lby",
+    "code": "ly",
+    "name": "Libia",
+    "capital": "Trípoli",
+    "continent": "Africa",
+    "flag": "ly",
+    "note": ""
+  },
+  {
+    "id": "lie",
+    "code": "li",
+    "name": "Liechtenstein",
+    "capital": "Vaduz",
+    "continent": "Europe",
+    "flag": "li",
+    "note": ""
+  },
+  {
+    "id": "ltu",
+    "code": "lt",
+    "name": "Lituania",
+    "capital": "Vilna",
+    "continent": "Europe",
+    "flag": "lt",
+    "note": ""
+  },
+  {
+    "id": "lux",
+    "code": "lu",
+    "name": "Luxemburgo",
+    "capital": "Ciudad de Luxemburgo",
+    "continent": "Europe",
+    "flag": "lu",
+    "note": ""
+  },
+  {
+    "id": "mkd",
+    "code": "mk",
+    "name": "Macedonia del Norte",
+    "capital": "Skopie",
+    "continent": "Europe",
+    "flag": "mk",
+    "note": ""
+  },
+  {
+    "id": "mdg",
+    "code": "mg",
+    "name": "Madagascar",
+    "capital": "Antananarivo",
+    "continent": "Africa",
+    "flag": "mg",
+    "note": ""
+  },
+  {
+    "id": "mys",
+    "code": "my",
+    "name": "Malasia",
+    "capital": "Kuala Lumpur",
+    "continent": "Asia",
+    "flag": "my",
+    "note": "Kuala Lumpur es la capital; Putrajaya es la sede administrativa del gobierno."
+  },
+  {
+    "id": "mwi",
+    "code": "mw",
+    "name": "Malaui",
+    "capital": "Lilongüe",
+    "continent": "Africa",
+    "flag": "mw",
+    "note": ""
+  },
+  {
+    "id": "mdv",
+    "code": "mv",
+    "name": "Maldivas",
+    "capital": "Malé",
+    "continent": "Asia",
+    "flag": "mv",
+    "note": ""
+  },
+  {
+    "id": "mli",
+    "code": "ml",
+    "name": "Mali",
+    "capital": "Bamako",
+    "continent": "Africa",
+    "flag": "ml",
+    "note": ""
+  },
+  {
+    "id": "mlt",
+    "code": "mt",
+    "name": "Malta",
+    "capital": "La Valeta",
+    "continent": "Europe",
+    "flag": "mt",
+    "note": ""
+  },
+  {
+    "id": "mar",
+    "code": "ma",
+    "name": "Marruecos",
+    "capital": "Rabat",
+    "continent": "Africa",
+    "flag": "ma",
+    "note": ""
+  },
+  {
+    "id": "mhl",
+    "code": "mh",
+    "name": "Islas Marshall",
+    "capital": "Majuro",
+    "continent": "Oceania",
+    "flag": "mh",
+    "note": ""
+  },
+  {
+    "id": "mus",
+    "code": "mu",
+    "name": "Mauricio",
+    "capital": "Port Louis",
+    "continent": "Africa",
+    "flag": "mu",
+    "note": ""
+  },
+  {
+    "id": "mrt",
+    "code": "mr",
+    "name": "Mauritania",
+    "capital": "Nuakchot",
+    "continent": "Africa",
+    "flag": "mr",
+    "note": ""
+  },
+  {
+    "id": "mex",
+    "code": "mx",
+    "name": "México",
+    "capital": "Ciudad de México",
+    "continent": "America",
+    "flag": "mx",
+    "note": ""
+  },
+  {
+    "id": "fsm",
+    "code": "fm",
+    "name": "Micronesia",
+    "capital": "Palikir",
+    "continent": "Oceania",
+    "flag": "fm",
+    "note": ""
+  },
+  {
+    "id": "mda",
+    "code": "md",
+    "name": "Moldavia",
+    "capital": "Chisináu",
+    "continent": "Europe",
+    "flag": "md",
+    "note": ""
+  },
+  {
+    "id": "mco",
+    "code": "mc",
+    "name": "Mónaco",
+    "capital": "Mónaco",
+    "continent": "Europe",
+    "flag": "mc",
+    "note": ""
+  },
+  {
+    "id": "mng",
+    "code": "mn",
+    "name": "Mongolia",
+    "capital": "Ulán Bator",
+    "continent": "Asia",
+    "flag": "mn",
+    "note": ""
+  },
+  {
+    "id": "mne",
+    "code": "me",
+    "name": "Montenegro",
+    "capital": "Podgorica",
+    "continent": "Europe",
+    "flag": "me",
+    "note": ""
+  },
+  {
+    "id": "moz",
+    "code": "mz",
+    "name": "Mozambique",
+    "capital": "Maputo",
+    "continent": "Africa",
+    "flag": "mz",
+    "note": ""
+  },
+  {
+    "id": "nam",
+    "code": "na",
+    "name": "Namibia",
+    "capital": "Windhoek",
+    "continent": "Africa",
+    "flag": "na",
+    "note": ""
+  },
+  {
+    "id": "nru",
+    "code": "nr",
+    "name": "Nauru",
+    "capital": "Yaren",
+    "continent": "Oceania",
+    "flag": "nr",
+    "note": "Yaren se considera capital de facto, aunque Nauru no tiene una capital oficial claramente definida."
+  },
+  {
+    "id": "npl",
+    "code": "np",
+    "name": "Nepal",
+    "capital": "Katmandú",
+    "continent": "Asia",
+    "flag": "np",
+    "note": ""
+  },
+  {
+    "id": "nic",
+    "code": "ni",
+    "name": "Nicaragua",
+    "capital": "Managua",
+    "continent": "America",
+    "flag": "ni",
+    "note": ""
+  },
+  {
+    "id": "ner",
+    "code": "ne",
+    "name": "Níger",
+    "capital": "Niamey",
+    "continent": "Africa",
+    "flag": "ne",
+    "note": ""
+  },
+  {
+    "id": "nga",
+    "code": "ng",
+    "name": "Nigeria",
+    "capital": "Abuya",
+    "continent": "Africa",
+    "flag": "ng",
+    "note": ""
+  },
+  {
+    "id": "nor",
+    "code": "no",
+    "name": "Noruega",
+    "capital": "Oslo",
+    "continent": "Europe",
+    "flag": "no",
+    "note": ""
+  },
+  {
+    "id": "nzl",
+    "code": "nz",
+    "name": "Nueva Zelanda",
+    "capital": "Wellington",
+    "continent": "Oceania",
+    "flag": "nz",
+    "note": ""
+  },
+  {
+    "id": "omn",
+    "code": "om",
+    "name": "Omán",
+    "capital": "Mascate",
+    "continent": "Asia",
+    "flag": "om",
+    "note": ""
+  },
+  {
+    "id": "nld",
+    "code": "nl",
+    "name": "Países Bajos",
+    "capital": "Ámsterdam",
+    "continent": "Europe",
+    "flag": "nl",
+    "note": "Ámsterdam es la capital; La Haya es la sede del gobierno y el parlamento."
+  },
+  {
+    "id": "pak",
+    "code": "pk",
+    "name": "Pakistán",
+    "capital": "Islamabad",
+    "continent": "Asia",
+    "flag": "pk",
+    "note": ""
+  },
+  {
+    "id": "plw",
+    "code": "pw",
+    "name": "Palaos",
+    "capital": "Ngerulmud",
+    "continent": "Oceania",
+    "flag": "pw",
+    "note": ""
+  },
+  {
+    "id": "pse",
+    "code": "ps",
+    "name": "Palestina",
+    "capital": "Jerusalén Este",
+    "continent": "Asia",
+    "flag": "ps",
+    "note": "Jerusalén Este es la capital declarada; Ramala es la sede administrativa de facto."
+  },
+  {
+    "id": "pan",
+    "code": "pa",
+    "name": "Panamá",
+    "capital": "Ciudad de Panamá",
+    "continent": "America",
+    "flag": "pa",
+    "note": ""
+  },
+  {
+    "id": "png",
+    "code": "pg",
+    "name": "Papúa Nueva Guinea",
+    "capital": "Puerto Moresby",
+    "continent": "Oceania",
+    "flag": "pg",
+    "note": ""
+  },
+  {
+    "id": "pry",
+    "code": "py",
+    "name": "Paraguay",
+    "capital": "Asunción",
+    "continent": "America",
+    "flag": "py",
+    "note": ""
+  },
+  {
+    "id": "per",
+    "code": "pe",
+    "name": "Perú",
+    "capital": "Lima",
+    "continent": "America",
+    "flag": "pe",
+    "note": ""
+  },
+  {
+    "id": "pol",
+    "code": "pl",
+    "name": "Polonia",
+    "capital": "Varsovia",
+    "continent": "Europe",
+    "flag": "pl",
+    "note": ""
+  },
+  {
+    "id": "prt",
+    "code": "pt",
+    "name": "Portugal",
+    "capital": "Lisboa",
+    "continent": "Europe",
+    "flag": "pt",
+    "note": ""
+  },
+  {
+    "id": "gbr",
+    "code": "gb",
+    "name": "Reino Unido",
+    "capital": "Londres",
+    "continent": "Europe",
+    "flag": "gb",
+    "note": ""
+  },
+  {
+    "id": "rwa",
+    "code": "rw",
+    "name": "Ruanda",
+    "capital": "Kigali",
+    "continent": "Africa",
+    "flag": "rw",
+    "note": ""
+  },
+  {
+    "id": "rou",
+    "code": "ro",
+    "name": "Rumania",
+    "capital": "Bucarest",
+    "continent": "Europe",
+    "flag": "ro",
+    "note": ""
+  },
+  {
+    "id": "rus",
+    "code": "ru",
+    "name": "Rusia",
+    "capital": "Moscú",
+    "continent": "Europe",
+    "flag": "ru",
+    "note": ""
+  },
+  {
+    "id": "slb",
+    "code": "sb",
+    "name": "Islas Salomón",
+    "capital": "Honiara",
+    "continent": "Oceania",
+    "flag": "sb",
+    "note": ""
+  },
+  {
+    "id": "wsm",
+    "code": "ws",
+    "name": "Samoa",
+    "capital": "Apia",
+    "continent": "Oceania",
+    "flag": "ws",
+    "note": ""
+  },
+  {
+    "id": "kna",
+    "code": "kn",
+    "name": "San Cristóbal y Nieves",
+    "capital": "Basseterre",
+    "continent": "America",
+    "flag": "kn",
+    "note": ""
+  },
+  {
+    "id": "smr",
+    "code": "sm",
+    "name": "San Marino",
+    "capital": "Ciudad de San Marino",
+    "continent": "Europe",
+    "flag": "sm",
+    "note": ""
+  },
+  {
+    "id": "vct",
+    "code": "vc",
+    "name": "San Vicente y las Granadinas",
+    "capital": "Kingstown",
+    "continent": "America",
+    "flag": "vc",
+    "note": ""
+  },
+  {
+    "id": "lca",
+    "code": "lc",
+    "name": "Santa Lucía",
+    "capital": "Castries",
+    "continent": "America",
+    "flag": "lc",
+    "note": ""
+  },
+  {
+    "id": "stp",
+    "code": "st",
+    "name": "Santo Tomé y Príncipe",
+    "capital": "Santo Tomé",
+    "continent": "Africa",
+    "flag": "st",
+    "note": ""
+  },
+  {
+    "id": "sen",
+    "code": "sn",
+    "name": "Senegal",
+    "capital": "Dakar",
+    "continent": "Africa",
+    "flag": "sn",
+    "note": ""
+  },
+  {
+    "id": "srb",
+    "code": "rs",
+    "name": "Serbia",
+    "capital": "Belgrado",
+    "continent": "Europe",
+    "flag": "rs",
+    "note": ""
+  },
+  {
+    "id": "syc",
+    "code": "sc",
+    "name": "Seychelles",
+    "capital": "Victoria",
+    "continent": "Africa",
+    "flag": "sc",
+    "note": ""
+  },
+  {
+    "id": "sle",
+    "code": "sl",
+    "name": "Sierra Leona",
+    "capital": "Freetown",
+    "continent": "Africa",
+    "flag": "sl",
+    "note": ""
+  },
+  {
+    "id": "sgp",
+    "code": "sg",
+    "name": "Singapur",
+    "capital": "Ciudad de Singapur",
+    "continent": "Asia",
+    "flag": "sg",
+    "note": ""
+  },
+  {
+    "id": "syr",
+    "code": "sy",
+    "name": "Siria",
+    "capital": "Damasco",
+    "continent": "Asia",
+    "flag": "sy",
+    "note": ""
+  },
+  {
+    "id": "som",
+    "code": "so",
+    "name": "Somalia",
+    "capital": "Mogadiscio",
+    "continent": "Africa",
+    "flag": "so",
+    "note": ""
+  },
+  {
+    "id": "lka",
+    "code": "lk",
+    "name": "Sri Lanka",
+    "capital": "Sri Jayawardenepura Kotte",
+    "continent": "Asia",
+    "flag": "lk",
+    "note": "Sri Jayawardenepura Kotte es la capital; Colombo sigue albergando varias instituciones."
+  },
+  {
+    "id": "swz",
+    "code": "sz",
+    "name": "Esuatini",
+    "capital": "Mbabane",
+    "continent": "Africa",
+    "flag": "sz",
+    "note": "Mbabane es la capital administrativa; Lobamba es sede real y legislativa."
+  },
+  {
+    "id": "zaf",
+    "code": "za",
+    "name": "Sudáfrica",
+    "capital": "Pretoria",
+    "continent": "Africa",
+    "flag": "za",
+    "note": "Pretoria es la capital administrativa; Ciudad del Cabo y Bloemfontein albergan otras ramas del poder."
+  },
+  {
+    "id": "sdn",
+    "code": "sd",
+    "name": "Sudán",
+    "capital": "Jartum",
+    "continent": "Africa",
+    "flag": "sd",
+    "note": ""
+  },
+  {
+    "id": "ssd",
+    "code": "ss",
+    "name": "Sudán del Sur",
+    "capital": "Juba",
+    "continent": "Africa",
+    "flag": "ss",
+    "note": ""
+  },
+  {
+    "id": "swe",
+    "code": "se",
+    "name": "Suecia",
+    "capital": "Estocolmo",
+    "continent": "Europe",
+    "flag": "se",
+    "note": ""
+  },
+  {
+    "id": "che",
+    "code": "ch",
+    "name": "Suiza",
+    "capital": "Berna",
+    "continent": "Europe",
+    "flag": "ch",
+    "note": ""
+  },
+  {
+    "id": "sur",
+    "code": "sr",
+    "name": "Surinam",
+    "capital": "Paramaribo",
+    "continent": "America",
+    "flag": "sr",
+    "note": ""
+  },
+  {
+    "id": "tha",
+    "code": "th",
+    "name": "Tailandia",
+    "capital": "Bangkok",
+    "continent": "Asia",
+    "flag": "th",
+    "note": ""
+  },
+  {
+    "id": "tza",
+    "code": "tz",
+    "name": "Tanzania",
+    "capital": "Dodoma",
+    "continent": "Africa",
+    "flag": "tz",
+    "note": "Dodoma es la capital; algunas instituciones permanecen en Dar es-Salam."
+  },
+  {
+    "id": "tjk",
+    "code": "tj",
+    "name": "Tayikistán",
+    "capital": "Dusambé",
+    "continent": "Asia",
+    "flag": "tj",
+    "note": ""
+  },
+  {
+    "id": "tls",
+    "code": "tl",
+    "name": "Timor Oriental",
+    "capital": "Dili",
+    "continent": "Asia",
+    "flag": "tl",
+    "note": ""
+  },
+  {
+    "id": "tgo",
+    "code": "tg",
+    "name": "Togo",
+    "capital": "Lomé",
+    "continent": "Africa",
+    "flag": "tg",
+    "note": ""
+  },
+  {
+    "id": "ton",
+    "code": "to",
+    "name": "Tonga",
+    "capital": "Nukualofa",
+    "continent": "Oceania",
+    "flag": "to",
+    "note": ""
+  },
+  {
+    "id": "tto",
+    "code": "tt",
+    "name": "Trinidad y Tobago",
+    "capital": "Puerto España",
+    "continent": "America",
+    "flag": "tt",
+    "note": ""
+  },
+  {
+    "id": "tun",
+    "code": "tn",
+    "name": "Túnez",
+    "capital": "Ciudad de Túnez",
+    "continent": "Africa",
+    "flag": "tn",
+    "note": ""
+  },
+  {
+    "id": "tkm",
+    "code": "tm",
+    "name": "Turkmenistán",
+    "capital": "Asjabad",
+    "continent": "Asia",
+    "flag": "tm",
+    "note": ""
+  },
+  {
+    "id": "tur",
+    "code": "tr",
+    "name": "Turquía",
+    "capital": "Ankara",
+    "continent": "Europe",
+    "flag": "tr",
+    "note": ""
+  },
+  {
+    "id": "tuv",
+    "code": "tv",
+    "name": "Tuvalu",
+    "capital": "Funafuti",
+    "continent": "Oceania",
+    "flag": "tv",
+    "note": ""
+  },
+  {
+    "id": "ukr",
+    "code": "ua",
+    "name": "Ucrania",
+    "capital": "Kiev",
+    "continent": "Europe",
+    "flag": "ua",
+    "note": ""
+  },
+  {
+    "id": "uga",
+    "code": "ug",
+    "name": "Uganda",
+    "capital": "Kampala",
+    "continent": "Africa",
+    "flag": "ug",
+    "note": ""
+  },
+  {
+    "id": "ury",
+    "code": "uy",
+    "name": "Uruguay",
+    "capital": "Montevideo",
+    "continent": "America",
+    "flag": "uy",
+    "note": ""
+  },
+  {
+    "id": "uzb",
+    "code": "uz",
+    "name": "Uzbekistán",
+    "capital": "Taskent",
+    "continent": "Asia",
+    "flag": "uz",
+    "note": ""
+  },
+  {
+    "id": "vut",
+    "code": "vu",
+    "name": "Vanuatu",
+    "capital": "Port Vila",
+    "continent": "Oceania",
+    "flag": "vu",
+    "note": ""
+  },
+  {
+    "id": "vat",
+    "code": "va",
+    "name": "Vaticano",
+    "capital": "Ciudad del Vaticano",
+    "continent": "Europe",
+    "flag": "va",
+    "note": ""
+  },
+  {
+    "id": "ven",
+    "code": "ve",
+    "name": "Venezuela",
+    "capital": "Caracas",
+    "continent": "America",
+    "flag": "ve",
+    "note": ""
+  },
+  {
+    "id": "vnm",
+    "code": "vn",
+    "name": "Vietnam",
+    "capital": "Hanói",
+    "continent": "Asia",
+    "flag": "vn",
+    "note": ""
+  },
+  {
+    "id": "yem",
+    "code": "ye",
+    "name": "Yemen",
+    "capital": "Saná",
+    "continent": "Asia",
+    "flag": "ye",
+    "note": ""
+  },
+  {
+    "id": "dji",
+    "code": "dj",
+    "name": "Yibuti",
+    "capital": "Ciudad de Yibuti",
+    "continent": "Africa",
+    "flag": "dj",
+    "note": ""
+  },
+  {
+    "id": "zmb",
+    "code": "zm",
+    "name": "Zambia",
+    "capital": "Lusaka",
+    "continent": "Africa",
+    "flag": "zm",
+    "note": ""
+  },
+  {
+    "id": "zwe",
+    "code": "zw",
+    "name": "Zimbabue",
+    "capital": "Harare",
+    "continent": "Africa",
+    "flag": "zw",
+    "note": ""
+  }
+]
