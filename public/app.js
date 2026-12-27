@@ -6,6 +6,8 @@ const continentNames = {
 const modeNames = {
   'guess-country': 'Adivina el país',
   'guess-capital': 'Adivina la capital',
+  'guess-symbol': 'Adivina el símbolo',
+  'guess-element': 'Adivina el elemento',
 };
 const iconPaths = {
   compass: '<circle cx="12" cy="12" r="9.3"/><path d="m15.8 8.2-2.7 5-5 2.7 2.7-5 5-2.7Z"/><path d="M12 2.7v2M12 19.3v2M2.7 12h2m14.6 0h2"/>',
@@ -31,9 +33,10 @@ const state = {
   authMode: 'login',
   datasets: [],
   dataset: 'capitales',
-  setup: { mode: 'guess-capital', count: '10', continent: 'all', studyMode: false, timer: false },
+  setup: { mode: 'guess-capital', count: '10', continent: 'all', difficulty: 'easy', showAtomicNumber: false, studyMode: false, timer: false },
   game: null,
   statsMode: 'guess-country',
+  studyDataset: 'capitales',
   studyMode: 'guess-capital',
   studyContinent: 'all',
   stats: null,
@@ -214,8 +217,15 @@ function shell(content, active = state.page) {
 }
 
 function homeView() {
-  const dataset = state.datasets.find((item) => item.slug === 'capitales') ?? state.datasets[0];
-  if (!dataset) return shell('<div class="empty-state"><h3>No hay conjuntos disponibles</h3></div>');
+  const datasetCount = state.datasets.length;
+  if (!datasetCount) return shell('<div class="empty-state"><h3>No hay conjuntos disponibles</h3></div>');
+  const datasetCards = state.datasets.map((dataset) => `<article class="dataset-card">
+      <div class="dataset-copy">
+        <div class="dataset-icon">${icon(dataset.icon === 'flask' ? 'brain' : 'globe')}</div>
+        <div><h3>${escapeHtml(dataset.name)}</h3><p>${escapeHtml(dataset.description)}</p><div class="dataset-meta" style="margin-top:12px"><span>${dataset.itemCount} elementos</span><span class="meta-dot"></span><span>${dataset.modes.length} modos de juego</span></div></div>
+      </div>
+      <button type="button" class="button button-primary" data-action="open-dataset" data-dataset="${escapeHtml(dataset.slug)}">Explorar ${icon('arrow')}</button>
+    </article>`).join('');
   return shell(`<section class="home-hero">
       <div class="home-hero-copy">
         <div class="eyebrow">Tu colección personal</div>
@@ -225,13 +235,7 @@ function homeView() {
       <div class="hero-ornament" aria-hidden="true">${icon('brain')}</div>
     </section>
     <div class="section-heading"><h2>Elige un conjunto</h2><p>Más colecciones llegarán pronto</p></div>
-    <article class="dataset-card">
-      <div class="dataset-copy">
-        <div class="dataset-icon">${icon('globe')}</div>
-        <div><h3>${escapeHtml(dataset.name)}</h3><p>${escapeHtml(dataset.description)}</p><div class="dataset-meta" style="margin-top:12px"><span>${dataset.itemCount} países</span><span class="meta-dot"></span><span>2 modos de juego</span></div></div>
-      </div>
-      <button type="button" class="button button-primary" data-action="open-game">Explorar ${icon('arrow')}</button>
-    </article>
+    <div class="dataset-grid">${datasetCards}</div>
     <div class="home-shortcuts">
       <button type="button" class="shortcut-card" data-action="navigate" data-view="stats"><span class="shortcut-icon">${icon('chart')}</span><span><strong>Tu progreso</strong><span>Estadísticas por modo</span></span></button>
       <button type="button" class="shortcut-card" data-action="navigate" data-view="study"><span class="shortcut-icon">${icon('bookmark')}</span><span><strong>Modo estudio</strong><span>Practica lo que te cuesta</span></span></button>
@@ -253,36 +257,58 @@ function setupView() {
   const modeName = modeNames[setup.mode];
   const markedCount = state.currentStudyCount ?? 0;
   const dataset = state.datasets.find((item) => item.slug === state.dataset);
-  const allCount = setup.continent === 'all' ? dataset?.itemCount ?? 0 : dataset?.continentCounts?.[setup.continent] ?? 0;
-  const availableCount = setup.studyMode ? markedCount : allCount;
+  const allCount = dataset?.itemCount ?? 0;
+  const baseAvailableCount = state.dataset === 'elementos-quimicos'
+    ? (setup.difficulty === 'hard' ? 118 : 73)
+    : allCount;
+  const availableCount = setup.studyMode ? markedCount : baseAvailableCount;
   const actualCount = setup.count === 'all' ? availableCount : Math.min(Number(setup.count), availableCount);
   const countSummary = setup.count !== 'all' && actualCount < Number(setup.count)
     ? `${actualCount} disponibles (límite ${setup.count})`
     : `${actualCount}`;
+  const modeCards = (dataset?.modes ?? []).map((mode) => {
+    const isSelected = setup.mode === mode.id;
+    const isSymbol = mode.id === 'guess-symbol';
+    const isElement = mode.id === 'guess-element';
+    const iconName = isSymbol ? 'brain' : isElement ? 'spark' : mode.id === 'guess-capital' ? 'globe' : 'compass';
+    const description = isSymbol
+      ? 'Ves el nombre del elemento y eliges su símbolo.'
+      : isElement
+        ? 'Ves el símbolo y eliges el elemento.'
+        : mode.prompt === 'capital'
+          ? 'Ves una capital y eliges el país correcto.'
+          : 'Ves un país y eliges su capital.';
+    return `<button type="button" class="mode-card ${isSelected ? 'selected' : ''}" data-action="select-mode" data-mode="${escapeHtml(mode.id)}">
+      <span class="mode-icon">${icon(iconName)}</span><strong>${escapeHtml(mode.label)}</strong><span>${description}</span>
+    </button>`;
+  }).join('');
   return shell(`<div class="page-heading">
-      <div><div class="eyebrow">Capitales del mundo</div><h1>Prepara tu partida</h1><p>Elige cómo quieres poner a prueba tu memoria. Podrás guardar cualquier pregunta para estudiarla después.</p></div>
+      <div><div class="eyebrow">${escapeHtml(dataset?.name ?? 'Conjunto')}</div><h1>Prepara tu partida</h1><p>Elige cómo quieres poner a prueba tu memoria. Podrás guardar cualquier pregunta para estudiarla después.</p></div>
       <button type="button" class="button" data-action="navigate" data-view="home">${icon('back')} Volver</button>
     </div>
     <form id="game-setup-form" class="setup-layout">
       <div>
         <section class="panel">
           <h2>Elige el modo</h2><p class="panel-intro">¿Qué relación quieres practicar?</p>
-          <div class="mode-grid">
-            <button type="button" class="mode-card ${setup.mode === 'guess-capital' ? 'selected' : ''}" data-action="select-mode" data-mode="guess-capital">
-              <span class="mode-icon">${icon('globe')}</span><strong>Adivina la capital</strong><span>Ves un país y eliges su capital.</span>
-            </button>
-            <button type="button" class="mode-card ${setup.mode === 'guess-country' ? 'selected' : ''}" data-action="select-mode" data-mode="guess-country">
-              <span class="mode-icon">${icon('compass')}</span><strong>Adivina el país</strong><span>Ves una capital y eliges el país correcto.</span>
-            </button>
-          </div>
+          <div class="mode-grid">${modeCards}</div>
         </section>
         <section class="panel">
-          <h2>Alcance de la partida</h2><p class="panel-intro">Ajusta el número de preguntas y el área geográfica.</p>
+          <h2>Alcance de la partida</h2><p class="panel-intro">${state.dataset === 'elementos-quimicos' ? 'Ajusta el número de preguntas y las propiedades químicas.' : 'Ajusta el número de preguntas y el área geográfica.'}</p>
           <div class="setup-options">
-            <div><div class="field-label" style="margin-bottom:10px">Número de preguntas</div><div class="choice-group">${countChoice('10', '10', setup.count)}${countChoice('20', '20', setup.count)}${countChoice('all', 'Todas', setup.count)}</div></div>
-            <label class="field-label">Continente
-              <select class="select-input" name="continent">${continentChoices(setup.continent)}</select>
-            </label>
+            <div><div class="field-label" style="margin-bottom:10px">Número de preguntas</div><div class="choice-group">${countChoice('10', '10', setup.count)}${countChoice('20', '20', setup.count)}${state.dataset === 'elementos-quimicos' ? countChoice('50', '50', setup.count) : ''}${countChoice('all', 'Todas', setup.count)}</div></div>
+            ${state.dataset === 'elementos-quimicos' ? `
+              <label class="field-label">Dificultad
+                <select class="select-input" name="difficulty">
+                  <option value="easy" ${setup.difficulty === 'easy' ? 'selected' : ''}>Fácil · elementos básicos</option>
+                  <option value="hard" ${setup.difficulty === 'hard' ? 'selected' : ''}>Difícil · los 118 elementos</option>
+                </select>
+              </label>
+              <div class="toggle-row"><div class="toggle-copy"><strong>Número atómico</strong><span>Muestra el número atómico junto a la pregunta.</span></div><label class="switch"><input type="checkbox" name="showAtomicNumber" ${setup.showAtomicNumber ? 'checked' : ''}><span></span><span class="sr-only">Mostrar número atómico</span></label></div>
+            ` : `
+              <label class="field-label">Continente
+                <select class="select-input" name="continent">${continentChoices(setup.continent)}</select>
+              </label>
+            `}
             <div class="toggle-row"><div class="toggle-copy"><strong>Modo estudio</strong><span>Usa solo las preguntas guardadas para este modo.</span></div><label class="switch"><input type="checkbox" name="studyMode" ${setup.studyMode ? 'checked' : ''}><span></span><span class="sr-only">Activar modo estudio</span></label></div>
           </div>
         </section>
@@ -296,7 +322,10 @@ function setupView() {
         <div class="summary-rule"></div>
         <dl class="summary-details">
           <div class="summary-detail"><dt>Preguntas</dt><dd>${setup.count === 'all' ? `Todas · ${actualCount}` : countSummary}</dd></div>
-          <div class="summary-detail"><dt>Zona</dt><dd>${escapeHtml(continentLabel(setup.continent))}</dd></div>
+          <div class="summary-detail"><dt>Zona</dt><dd>${state.dataset === 'elementos-quimicos'
+            ? escapeHtml(setup.difficulty === 'hard' ? 'Difícil · 118 elementos' : 'Fácil · elementos básicos')
+            : escapeHtml(continentLabel(setup.continent))}</dd></div>
+          ${state.dataset === 'elementos-quimicos' ? '<div class="summary-detail"><dt>Número atómico</dt><dd>' + (setup.showAtomicNumber ? 'Visible' : 'Oculto') + '</dd></div>' : ''}
           <div class="summary-detail"><dt>Modalidad</dt><dd>${setup.studyMode ? `Estudio · ${markedCount} guardadas` : 'Partida normal'}</dd></div>
           <div class="summary-detail"><dt>Temporizador</dt><dd>${setup.timer ? '10 segundos' : 'Desactivado'}</dd></div>
         </dl>
@@ -322,9 +351,18 @@ function gameView() {
       <span class="option-letter">${String.fromCharCode(65 + index)}</span>${flagImage}<span class="option-label">${escapeHtml(option.label)}</span>${feedback && option.id === feedback.correctAnswer.id ? '<span class="option-check">✓</span>' : ''}
     </button>`;
   }).join('');
-  const prompt = question.prompt.type === 'country'
-    ? `<div class="game-card-head"><div><div class="prompt-label">¿Cuál es su capital?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">Elige la capital de este país.</p></div>${flag(question.prompt.flag, 'prompt-flag', `Bandera de ${question.prompt.text}`)}</div>`
-    : `<div class="game-card-head"><div><div class="prompt-label">¿A qué país pertenece esta capital?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">Elige el país correcto.</p></div></div>`;
+  let prompt;
+  if (question.prompt.type === 'country') {
+    prompt = `<div class="game-card-head"><div><div class="prompt-label">¿Cuál es su capital?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">Elige la capital de este país.</p></div>${flag(question.prompt.flag, 'prompt-flag', `Bandera de ${question.prompt.text}`)}</div>`;
+  } else if (question.prompt.type === 'element-name') {
+    prompt = `<div class="game-card-head"><div><div class="prompt-label">¿Cuál es su símbolo químico?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">${escapeHtml(question.prompt.category)} · Periodo ${question.prompt.period}</p></div>${question.prompt.atomicNumber ? `<div class="element-token"><span>${question.prompt.atomicNumber}</span></div>` : ''}</div>`;
+  } else if (question.prompt.type === 'element-symbol') {
+    prompt = `<div class="game-card-head"><div><div class="prompt-label">¿Qué elemento tiene este símbolo?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">${escapeHtml(question.prompt.category)} · Periodo ${question.prompt.period}</p></div>${question.prompt.atomicNumber ? `<div class="element-token"><span>${question.prompt.atomicNumber}</span></div>` : ''}</div>`;
+  } else if (question.prompt.type === 'capital') {
+    prompt = `<div class="game-card-head"><div><div class="prompt-label">¿A qué país pertenece esta capital?</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1><p class="prompt-caption">Elige el país correcto.</p></div></div>`;
+  } else {
+    prompt = `<div class="game-card-head"><div><div class="prompt-label">Pregunta de conocimiento</div><h1 class="prompt-title">${escapeHtml(question.prompt.text)}</h1></div></div>`;
+  }
   const feedbackView = feedback ? `<div class="answer-feedback ${feedback.correct ? 'success' : 'failure'}" role="status">
       <strong>${feedback.timedOut ? 'Se acabó el tiempo' : feedback.correct ? '¡Correcto!' : 'Casi. La respuesta era ' + escapeHtml(feedback.correctAnswer.label) + '.'}</strong>
       <p>${feedback.correct ? `La respuesta es ${escapeHtml(feedback.correctAnswer.label)}.` : feedback.selected ? `Habías elegido ${escapeHtml(feedback.selected.label)}.` : `La respuesta correcta es ${escapeHtml(feedback.correctAnswer.label)}.`}</p>
@@ -368,10 +406,20 @@ function renderTrend(trend) {
 function statsView() {
   if (!state.stats) return shell('<div class="loading-screen"><span class="spinner"></span><span>Cargando tus estadísticas…</span></div>');
   const stats = state.stats;
-  const modeOptions = Object.entries(modeNames).map(([id, name]) => `<option value="${id}" ${id === state.statsMode ? 'selected' : ''}>${name}</option>`).join('');
+  const statsOptions = state.datasets.flatMap((dataset) => (dataset.modes ?? []).map((mode) => ({
+    dataset: dataset.slug,
+    datasetName: dataset.name,
+    modeId: mode.id,
+    modeName: mode.label,
+  })));
+  const modeOptions = statsOptions.map((option) => {
+    const selected = option.dataset === state.dataset && option.modeId === state.statsMode;
+    return `<option value="${escapeHtml(`${option.dataset}|${option.modeId}`)}" ${selected ? 'selected' : ''}>${escapeHtml(`${option.datasetName} · ${option.modeName}`)}</option>`;
+  }).join('');
+  const isElements = state.dataset === 'elementos-quimicos';
   const itemRows = stats.items.map((item) => `<tr>
-    <td><span class="table-name">${flag(item.flag, 'table-flag', `Bandera de ${item.name}`)}${escapeHtml(item.name)}</span></td>
-    <td>${escapeHtml(item.capital)}</td><td>${item.answers}</td><td>${item.correct}</td><td>${item.incorrect}</td>
+    <td><span class="table-name">${isElements ? `<span class="element-table-symbol">${escapeHtml(item.symbol)}</span>` : flag(item.flag, 'table-flag', `Bandera de ${item.name}`)}${escapeHtml(item.name)}</span></td>
+    <td>${isElements ? escapeHtml(String(item.atomicNumber)) : escapeHtml(item.capital)}</td><td>${item.answers}</td><td>${item.correct}</td><td>${item.incorrect}</td>
     <td><span class="accuracy-pill ${item.accuracy === null ? '' : item.accuracy < 50 ? 'low' : item.accuracy >= 80 ? 'high' : ''}">${item.accuracy === null ? '—' : `${item.accuracy}%`}</span></td>
   </tr>`).join('');
   const historyRows = stats.history.map((game) => `<tr>
@@ -389,8 +437,8 @@ function statsView() {
       <article class="stat-card"><span>Porcentaje de acierto</span><strong>${stats.summary.accuracy}%</strong></article>
     </div>
     <section class="panel"><div class="section-heading" style="margin:0"><h2>Evolución de los últimos 30 días</h2><p>${stats.summary.marked} preguntas en estudio</p></div>${renderTrend(stats.trend)}</section>
-    <section class="panel"><div class="section-heading" style="margin:0"><h2>Progreso por pregunta</h2><p>${stats.items.filter((item) => item.answers).length} países practicados</p></div>
-      <div class="table-wrap"><table><thead><tr><th>País</th><th>Capital</th><th>Intentos</th><th>Aciertos</th><th>Fallos</th><th>Acierto</th></tr></thead><tbody>${itemRows}</tbody></table></div>
+    <section class="panel"><div class="section-heading" style="margin:0"><h2>Progreso por pregunta</h2><p>${stats.items.filter((item) => item.answers).length} ${isElements ? 'elementos practicados' : 'países practicados'}</p></div>
+      <div class="table-wrap"><table><thead><tr><th>${isElements ? 'Elemento' : 'País'}</th><th>${isElements ? 'Número atómico' : 'Capital'}</th><th>Intentos</th><th>Aciertos</th><th>Fallos</th><th>Acierto</th></tr></thead><tbody>${itemRows}</tbody></table></div>
     </section>
     <section class="panel"><div class="section-heading" style="margin:0"><h2>Historial de partidas</h2><p>Se muestran las 50 más recientes</p></div>
       ${historyRows ? `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Zona</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>${historyRows}</tbody></table></div>` : '<div class="empty-state" style="margin-top:18px"><h3>Aún no hay partidas</h3><p>Cuando termines una partida, aparecerá aquí.</p></div>'}
@@ -400,18 +448,37 @@ function statsView() {
 function studyView() {
   const items = state.markedItems;
   const selectedMode = state.studyMode;
-  const continent = state.studyContinent;
-  const modeTabs = Object.entries(modeNames).map(([id, name]) => `<button type="button" class="${selectedMode === id ? 'active' : ''}" data-action="study-mode" data-mode="${id}">${escapeHtml(name)}</button>`).join('');
-  const rows = items.map((item) => `<article class="marked-item">
-    <div class="marked-main">${flag(item.flag, 'table-flag', `Bandera de ${item.name}`)}<div><strong>${escapeHtml(item.name)} <span class="muted">↔</span> ${escapeHtml(item.capital)}</strong><span>${escapeHtml(continentLabel(item.continent))} · Guardada ${dateLabel(item.createdAt)}</span></div></div>
-    <button type="button" class="button button-small" data-action="remove-mark" data-item="${escapeHtml(item.id)}" aria-label="Quitar ${escapeHtml(item.name)} del estudio">Quitar</button>
-  </article>`).join('');
+  const isElements = state.studyDataset === 'elementos-quimicos';
+  const studyOptions = state.datasets.flatMap((dataset) => (dataset.modes ?? []).map((mode) => ({
+    dataset: dataset.slug,
+    datasetName: dataset.name,
+    modeId: mode.id,
+    modeName: mode.label,
+  })));
+  const modeOptions = studyOptions.map((option) => {
+    const selected = option.dataset === state.studyDataset && option.modeId === selectedMode;
+    return `<option value="${escapeHtml(`${option.dataset}|${option.modeId}`)}" ${selected ? 'selected' : ''}>${escapeHtml(`${option.datasetName} · ${option.modeName}`)}</option>`;
+  }).join('');
+  const rows = items.map((item) => {
+    const main = isElements
+      ? `<span class="element-table-symbol">${escapeHtml(item.symbol)}</span><div><strong>${escapeHtml(item.name)}</strong><span>N.º ${escapeHtml(String(item.atomicNumber))} · ${escapeHtml(item.category)} · Periodo ${escapeHtml(String(item.period))} · Guardada ${dateLabel(item.createdAt)}</span></div>`
+      : `${flag(item.flag, 'table-flag', `Bandera de ${item.name}`)}<div><strong>${escapeHtml(item.name)} <span class="muted">↔</span> ${escapeHtml(item.capital)}</strong><span>${escapeHtml(continentLabel(item.continent))} · Guardada ${dateLabel(item.createdAt)}</span></div>`;
+    return `<article class="marked-item">
+      <div class="marked-main">${main}</div>
+      <button type="button" class="button button-small" data-action="remove-mark" data-item="${escapeHtml(item.id)}" aria-label="Quitar ${escapeHtml(item.name)} del estudio">Quitar</button>
+    </article>`;
+  }).join('');
   return shell(`<div class="page-heading">
       <div><div class="eyebrow">Aprendizaje a tu medida</div><h1>Preguntas marcadas</h1><p>Los fallos también se guardan automáticamente. Cada dirección de juego tiene su propia lista.</p></div>
       <button type="button" class="button button-primary" data-action="open-study-game" ${items.length ? '' : 'disabled'}>Jugar estas preguntas ${icon('arrow')}</button>
     </div>
     <div class="panel">
-      <div class="section-heading" style="margin:0 0 18px"><div class="mode-tabs" role="tablist">${modeTabs}</div><label class="field-label">Continente<select id="study-continent" class="select-input" style="margin-top:7px">${continentChoices(continent)}</select></label></div>
+      <div class="study-controls" style="margin-bottom:18px">
+        <label class="field-label">Juego y modo
+          <select id="study-game-mode" class="select-input">${modeOptions}</select>
+        </label>
+        ${isElements ? '' : `<label class="field-label study-continent-filter">Continente<select id="study-continent" class="select-input" style="margin-top:7px">${continentChoices(state.studyContinent)}</select></label>`}
+      </div>
       <p class="muted small-text">${items.length} ${items.length === 1 ? 'pregunta guardada' : 'preguntas guardadas'} en «${escapeHtml(modeNames[selectedMode])}».</p>
       ${rows ? `<div class="marked-list">${rows}</div>` : `<div class="empty-state"><span class="empty-symbol">${icon('bookmark')}</span><h3>Aquí aparecerán tus preguntas</h3><p>Marca una pregunta durante el juego o falla una respuesta. Se guardará para este modo y podrás quitarla cuando quieras.</p></div>`}
     </div>`);
@@ -469,7 +536,7 @@ function summaryView() {
   </article>`).join('') : '<div class="empty-state"><span class="empty-symbol">✓</span><h3>¡Todo correcto!</h3><p>No has fallado ninguna pregunta en esta partida. Sigue así.</p></div>';
   return shell(`<div class="page-heading"><div><div class="eyebrow">Partida completada</div><h1>Buen trabajo.</h1><p>Repasa los fallos para convertirlos en aciertos la próxima vez.</p></div></div>
     <section class="result-hero"><div><div class="eyebrow" style="color:#d6bd80">${escapeHtml(modeNames[summary.game.mode])}${summary.game.studyMode ? ' · Modo estudio' : ''}</div><div class="result-score">${summary.game.score}<small>/ ${summary.game.total}</small></div><p>${ratio}% de acierto · ${escapeHtml(continentLabel(summary.game.continent))}${summary.game.timerSeconds ? ` · Temporizador de ${summary.game.timerSeconds} segundos` : ''}</p></div>
-      <div class="result-actions"><button type="button" class="button button-primary" data-action="play-again">Jugar otra vez ${icon('arrow')}</button><button type="button" class="button" data-action="navigate" data-view="stats">Ver estadísticas</button></div>
+      <div class="result-actions"><button type="button" class="button button-primary" data-action="play-again">Jugar otra vez ${icon('arrow')}</button><button type="button" class="button" data-action="open-summary-stats" data-dataset="${escapeHtml(state.summary.dataset ?? state.dataset)}" data-mode="${escapeHtml(summary.game.mode)}">Ver estadísticas</button></div>
     </section>
     <div class="section-heading"><h2>Preguntas falladas</h2><p>${mistakes.length} para revisar</p></div>
     <div class="result-list">${mistakesHtml}</div>`);
@@ -508,7 +575,10 @@ function bindEvents() {
     element.addEventListener('click', handleAction);
   });
   appRoot.querySelector('#stats-mode')?.addEventListener('change', async (event) => {
-    state.statsMode = event.target.value;
+    const [dataset, mode] = String(event.target.value).split('|');
+    if (!dataset || !mode) return;
+    state.dataset = dataset;
+    state.statsMode = mode;
     state.stats = null;
     render();
     await loadStats();
@@ -517,9 +587,19 @@ function bindEvents() {
     state.studyContinent = event.target.value;
     await loadStudy();
   });
+  appRoot.querySelector('#study-game-mode')?.addEventListener('change', async (event) => {
+    const [dataset, mode] = String(event.target.value).split('|');
+    if (!dataset || !mode) return;
+    state.studyDataset = dataset;
+    state.studyMode = mode;
+    state.dataset = dataset;
+    await loadStudy();
+  });
   appRoot.querySelector('#game-setup-form')?.addEventListener('change', async (event) => {
     if (event.target.name === 'count') state.setup.count = event.target.value;
     if (event.target.name === 'continent') state.setup.continent = event.target.value;
+    if (event.target.name === 'difficulty') state.setup.difficulty = event.target.value;
+    if (event.target.name === 'showAtomicNumber') state.setup.showAtomicNumber = event.target.checked;
     if (event.target.name === 'timer') state.setup.timer = event.target.checked;
     if (event.target.name === 'studyMode') {
       state.setup.studyMode = event.target.checked;
@@ -553,6 +633,8 @@ async function handleSubmit(event) {
     const data = new FormData(form);
     state.setup.count = data.get('count') ?? state.setup.count;
     state.setup.continent = data.get('continent') ?? state.setup.continent;
+    state.setup.difficulty = data.get('difficulty') ?? state.setup.difficulty;
+    state.setup.showAtomicNumber = data.has('showAtomicNumber');
     state.setup.timer = data.has('timer');
     await startGame();
   } else if (form.id === 'password-form') {
@@ -589,14 +671,41 @@ async function handleAction(event) {
       const view = button.dataset.view;
       if (view !== 'admin') state.adminTempPassword = '';
       if (view === 'stats') {
+        const dataset = state.datasets.find((item) => item.slug === state.dataset)
+          ?? state.datasets[0];
+        const validMode = dataset?.modes?.find((mode) => mode.id === state.statsMode)
+          ?? dataset?.modes?.[0];
+        if (dataset) state.dataset = dataset.slug;
+        if (validMode) state.statsMode = validMode.id;
         state.page = 'stats'; state.stats = null; render(); await loadStats();
       } else if (view === 'study') {
+        const studyDataset = state.datasets.find((dataset) => dataset.slug === state.studyDataset)
+          ?? state.datasets[0];
+        const studyMode = studyDataset?.modes?.find((mode) => mode.id === state.studyMode)
+          ?? studyDataset?.modes?.[0];
+        if (studyDataset) state.studyDataset = studyDataset.slug;
+        if (studyMode) state.studyMode = studyMode.id;
+        state.dataset = state.studyDataset;
         state.page = 'study'; render(); await loadStudy();
       } else if (view === 'admin') {
         state.page = 'admin'; state.adminDetail = null; render(); await loadAdminUsers();
       } else {
         stopTimer(); state.page = view; state.menuOpen = false; render();
       }
+    } else if (action === 'open-summary-stats') {
+      state.dataset = button.dataset.dataset;
+      state.statsMode = button.dataset.mode;
+      state.stats = null;
+      state.page = 'stats';
+      render();
+      await loadStats();
+    } else if (action === 'open-dataset') {
+      state.dataset = button.dataset.dataset;
+      const dataset = state.datasets.find((item) => item.slug === state.dataset);
+      state.setup = { ...state.setup, mode: dataset?.modes?.[0]?.id ?? 'guess-symbol', studyMode: false, continent: 'all', difficulty: 'easy', showAtomicNumber: false };
+      state.page = 'setup';
+      await loadStudyCount();
+      render();
     } else if (action === 'open-game') {
       state.setup = { ...state.setup, mode: 'guess-capital', studyMode: false };
       state.page = 'setup'; await loadStudyCount(); render();
@@ -620,17 +729,17 @@ async function handleAction(event) {
       state.setup.mode = state.summary.game.mode;
       state.setup.studyMode = state.summary.game.studyMode;
       state.setup.continent = state.summary.game.continent;
+      state.setup.difficulty = state.summary.game.difficulty ?? 'easy';
+      state.setup.showAtomicNumber = state.summary.game.showAtomicNumber ?? false;
       state.setup.timer = Boolean(state.summary.game.timerSeconds);
       state.page = 'setup'; await loadStudyCount(); render();
     } else if (action === 'open-study-game') {
+      state.dataset = state.studyDataset;
       state.setup.mode = state.studyMode;
       state.setup.continent = state.studyContinent;
       state.setup.studyMode = true;
       state.setup.count = '10';
       state.page = 'setup'; await loadStudyCount(); render();
-    } else if (action === 'study-mode') {
-      state.studyMode = button.dataset.mode;
-      await loadStudy();
     } else if (action === 'remove-mark') {
       await setMarked(button.dataset.item, state.studyMode, false);
       await loadStudy();
@@ -696,6 +805,8 @@ async function startGame() {
         mode: state.setup.mode,
         count: state.setup.count,
         continent: state.setup.continent,
+        difficulty: state.setup.difficulty,
+        showAtomicNumber: state.setup.showAtomicNumber,
         studyMode: state.setup.studyMode,
         timerSeconds: state.setup.timer ? 10 : null,
       },
@@ -809,7 +920,7 @@ async function loadStats() {
 
 async function loadStudy() {
   try {
-    const result = await api(`/api/study?dataset=${encodeURIComponent(state.dataset)}&mode=${encodeURIComponent(state.studyMode)}&continent=${encodeURIComponent(state.studyContinent)}`);
+    const result = await api(`/api/study?dataset=${encodeURIComponent(state.studyDataset)}&mode=${encodeURIComponent(state.studyMode)}&continent=${encodeURIComponent(state.studyContinent)}`);
     state.markedItems = result.items;
     if (state.page === 'study') render();
   } catch (error) { showToast(error.message, 'error'); }

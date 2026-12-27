@@ -5,6 +5,28 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const COUNTRY_DATA = JSON.parse(readFileSync(resolve(ROOT, 'data/countries.json'), 'utf8'));
+const ELEMENT_DATA = JSON.parse(readFileSync(resolve(ROOT, 'data/elements.json'), 'utf8'));
+
+export const ELEMENTS_DATASET = {
+  slug: 'elementos-quimicos',
+  name: 'Elementos químicos',
+  description: 'Aprende los nombres, símbolos y propiedades de los 118 elementos.',
+  icon: 'flask',
+  modes: [
+    { id: 'guess-symbol', label: 'Adivina el símbolo', prompt: 'name', answer: 'symbol' },
+    { id: 'guess-element', label: 'Adivina el elemento', prompt: 'symbol', answer: 'name' },
+  ],
+  properties: [
+    { id: 'name', label: 'Elemento' },
+    { id: 'symbol', label: 'Símbolo' },
+    { id: 'atomicNumber', label: 'Número atómico' },
+    { id: 'category', label: 'Categoría' },
+    { id: 'period', label: 'Periodo' },
+    { id: 'group', label: 'Grupo' },
+    { id: 'atomicMass', label: 'Masa atómica' },
+    { id: 'block', label: 'Bloque' },
+  ],
+};
 
 export const CAPITALS_DATASET = {
   slug: 'capitales',
@@ -83,6 +105,8 @@ export function initializeDatabase(dbPath = resolve(ROOT, 'data/app.sqlite')) {
       mode TEXT NOT NULL,
       study_mode INTEGER NOT NULL DEFAULT 0,
       continent TEXT NOT NULL DEFAULT 'all',
+      difficulty TEXT NOT NULL DEFAULT 'easy',
+      show_atomic_number INTEGER NOT NULL DEFAULT 0 CHECK (show_atomic_number IN (0, 1)),
       timer_seconds INTEGER,
       requested_count TEXT NOT NULL,
       question_count INTEGER NOT NULL,
@@ -121,6 +145,13 @@ export function initializeDatabase(dbPath = resolve(ROOT, 'data/app.sqlite')) {
   if (!userColumns.some((column) => column.name === 'session_version')) {
     db.exec('ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0');
   }
+  const gameColumns = db.pragma('table_info(game_sessions)');
+  if (!gameColumns.some((column) => column.name === 'difficulty')) {
+    db.exec("ALTER TABLE game_sessions ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'easy'");
+  }
+  if (!gameColumns.some((column) => column.name === 'show_atomic_number')) {
+    db.exec('ALTER TABLE game_sessions ADD COLUMN show_atomic_number INTEGER NOT NULL DEFAULT 0 CHECK (show_atomic_number IN (0, 1))');
+  }
 
   const insertDataset = db.prepare(`
     INSERT INTO datasets (slug, name, description, icon, modes_json, properties_json)
@@ -146,8 +177,19 @@ export function initializeDatabase(dbPath = resolve(ROOT, 'data/app.sqlite')) {
       modes: JSON.stringify(CAPITALS_DATASET.modes),
       properties: JSON.stringify(CAPITALS_DATASET.properties),
     });
+    insertDataset.run({
+      slug: ELEMENTS_DATASET.slug,
+      name: ELEMENTS_DATASET.name,
+      description: ELEMENTS_DATASET.description,
+      icon: ELEMENTS_DATASET.icon,
+      modes: JSON.stringify(ELEMENTS_DATASET.modes),
+      properties: JSON.stringify(ELEMENTS_DATASET.properties),
+    });
     for (const country of COUNTRY_DATA) {
       insertItem.run(CAPITALS_DATASET.slug, country.id, JSON.stringify(country));
+    }
+    for (const element of ELEMENT_DATA) {
+      insertItem.run(ELEMENTS_DATASET.slug, element.id, JSON.stringify(element));
     }
     db.prepare('DELETE FROM web_sessions WHERE expires_at <= ?').run(Date.now());
   });

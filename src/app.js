@@ -117,9 +117,19 @@ function presentQuestion(db, userId, game, dataset, mode) {
     SELECT 1 FROM study_items
     WHERE user_id = ? AND dataset_slug = ? AND mode = ? AND item_id = ?
   `).get(userId, game.dataset_slug, game.mode, question.item_id));
-  const prompt = mode.id === 'guess-country'
-    ? { type: 'capital', text: item.capital }
-    : { type: 'country', text: item.name, flag: item.flag };
+  let prompt;
+  if (mode.id === 'guess-country') {
+    prompt = { type: 'capital', text: item.capital };
+  } else if (mode.id === 'guess-capital') {
+    prompt = { type: 'country', text: item.name, flag: item.flag };
+  } else if (mode.id === 'guess-symbol') {
+    prompt = { type: 'element-name', text: item.name, atomicNumber: item.showAtomicNumber ? item.atomicNumber : null, category: item.category, period: item.period };
+  } else if (mode.id === 'guess-element') {
+    prompt = { type: 'element-symbol', text: item.symbol, atomicNumber: item.showAtomicNumber ? item.atomicNumber : null, category: item.category, period: item.period };
+  } else {
+    const promptField = mode.prompt;
+    prompt = { type: 'property', text: item[promptField] ?? item.name };
+  }
   return {
     id: question.position,
     itemId: question.item_id,
@@ -350,7 +360,7 @@ export function createApp({ dbPath, sessionSecret, trustProxy = false } = {}) {
     `).all(req.user.id, datasetSlug, modeId);
     const items = rows
       .map((row) => ({ id: row.item_id, createdAt: row.created_at, ...JSON.parse(row.properties_json) }))
-      .filter((item) => continent === 'all' || item.continent === continent);
+      .filter((item) => datasetSlug !== 'capitales' || continent === 'all' || item.continent === continent);
     return res.json({ dataset: datasetSlug, mode: modeId, continent, items });
   });
 
@@ -380,21 +390,36 @@ export function createApp({ dbPath, sessionSecret, trustProxy = false } = {}) {
     const modeId = req.body?.mode;
     const studyMode = req.body?.studyMode === true;
     const continent = req.body?.continent ?? 'all';
+    const difficulty = req.body?.difficulty === 'hard' ? 'hard' : 'easy';
+    const showAtomicNumber = req.body?.showAtomicNumber === true;
     const requestedCount = req.body?.count;
     const timerSeconds = req.body?.timerSeconds === 10 ? 10 : null;
     const dataset = getDataset(db, datasetSlug);
     const mode = getMode(dataset, modeId);
     if (!dataset || !mode) return sendError(res, 400, 'Elige un conjunto y un modo válidos.');
-    if (continent !== 'all' && !CONTINENTS.includes(continent)) return sendError(res, 400, 'El continente seleccionado no es válido.');
-    if (!['10', '20', 'all', 10, 20].includes(requestedCount)) return sendError(res, 400, 'Elige 10, 20 o todas las preguntas.');
+    if (datasetSlug === 'capitales' && continent !== 'all' && !CONTINENTS.includes(continent)) return sendError(res, 400, 'El continente seleccionado no es válido.');
+    const validCounts = datasetSlug === 'elementos-quimicos'
+      ? ['10', '20', '50', 'all', 10, 20, 50]
+      : ['10', '20', 'all', 10, 20];
+    if (!validCounts.includes(requestedCount)) {
+      return sendError(res, 400, datasetSlug === 'elementos-quimicos'
+        ? 'Elige 10, 20, 50 o todas las preguntas.'
+        : 'Elige 10, 20 o todas las preguntas.');
+    }
 
     const allItems = getItems(db, datasetSlug);
     const studyIds = studyMode
       ? new Set(db.prepare('SELECT item_id FROM study_items WHERE user_id = ? AND dataset_slug = ? AND mode = ?')
         .all(req.user.id, datasetSlug, modeId).map((row) => row.item_id))
       : null;
-    const eligible = allItems.filter((item) => (continent === 'all' || item.continent === continent)
-      && (!studyMode || studyIds.has(item.id)));
+    const eligible = allItems.filter((item) => (
+      (datasetSlug !== 'capitales' || continent === 'all' || item.continent === continent)
+      && (datasetSlug !== 'elementos-quimicos'
+        || difficulty === 'hard'
+        || (item.category !== 'Lantánidos'
+          && item.category !== 'Actínidos'
+          && item.atomicNumber < 104))
+    ) && (!studyMode || studyIds.has(item.id)));
     if (studyMode && eligible.length === 0) return sendError(res, 400, 'Todavía no tienes preguntas guardadas para este modo y filtro.');
     if (eligible.length === 0) return sendError(res, 400, 'No hay preguntas disponibles con ese filtro.');
 
@@ -402,24 +427,30 @@ export function createApp({ dbPath, sessionSecret, trustProxy = false } = {}) {
     const gameId = randomUUID();
     const requestedText = String(requestedCount);
     const insertSession = db.prepare(`
-      INSERT INTO game_sessions (id, user_id, dataset_slug, mode, study_mode, continent, timer_seconds, requested_count, question_count)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO game_sessions (id, user_id, dataset_slug, mode, study_mode, continent, difficulty, show_atomic_number, timer_seconds, requested_count, question_count)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const insertQuestion = db.prepare(`
       INSERT INTO game_questions (game_id, position, item_id, item_snapshot_json, options_json, correct_option_id)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
     const createGame = db.transaction(() => {
-      insertSession.run(gameId, req.user.id, datasetSlug, modeId, studyMode ? 1 : 0, continent, timerSeconds, requestedText, selected.length);
+      insertSession.run(gameId, req.user.id, datasetSlug, modeId, studyMode ? 1 : 0, continent,
+        datasetSlug === 'elementos-quimicos' ? difficulty : 'easy',
+        datasetSlug === 'elementos-quimicos' && showAtomicNumber ? 1 : 0,
+        timerSeconds, requestedText, selected.length);
       selected.forEach((item, index) => {
         const options = buildOptions(allItems, item, mode.answer, modeId);
-        insertQuestion.run(gameId, index, item.id, JSON.stringify(item), JSON.stringify(options), item.id);
+        const itemSnapshot = datasetSlug === 'elementos-quimicos'
+          ? { ...item, showAtomicNumber, difficulty }
+          : item;
+        insertQuestion.run(gameId, index, item.id, JSON.stringify(itemSnapshot), JSON.stringify(options), item.id);
       });
     });
     createGame();
     const game = readGameSession(db, req.user.id, gameId);
     return res.status(201).json({
-      game: { id: game.id, mode: game.mode, studyMode, continent, timerSeconds, total: game.question_count },
+      game: { id: game.id, mode: game.mode, studyMode, continent, difficulty: datasetSlug === 'elementos-quimicos' ? difficulty : null, showAtomicNumber: datasetSlug === 'elementos-quimicos' ? showAtomicNumber : false, timerSeconds, total: game.question_count },
       question: presentQuestion(db, req.user.id, game, dataset, mode),
     });
   });
@@ -519,9 +550,12 @@ export function createApp({ dbPath, sessionSecret, trustProxy = false } = {}) {
     return res.json({
       game: {
         id: game.id,
+        dataset: game.dataset_slug,
         mode: game.mode,
         studyMode: Boolean(game.study_mode),
         continent: game.continent,
+        difficulty: game.difficulty,
+        showAtomicNumber: Boolean(game.show_atomic_number),
         timerSeconds: game.timer_seconds,
         total: game.question_count,
         score: game.score,
@@ -575,6 +609,10 @@ export function createApp({ dbPath, sessionSecret, trustProxy = false } = {}) {
       return {
         id: item.id,
         name: item.name,
+        symbol: item.symbol,
+        atomicNumber: item.atomicNumber,
+        category: item.category,
+        period: item.period,
         capital: item.capital,
         flag: item.flag,
         continent: item.continent,

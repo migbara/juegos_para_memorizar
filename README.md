@@ -1,6 +1,6 @@
 # Juegos para memorizar
 
-Aplicación web para aprender relaciones entre datos. La primera colección contiene 195 Estados miembros u observadores de Naciones Unidas, con nombres comunes en español, capitales, banderas y continentes. La aplicación está preparada para añadir otros conjuntos de datos.
+Aplicación web para aprender relaciones entre datos. Incluye 195 Estados miembros u observadores de Naciones Unidas y los 118 elementos químicos con sus datos principales. La aplicación está preparada para añadir otros conjuntos de datos.
 
 ## Requisitos
 
