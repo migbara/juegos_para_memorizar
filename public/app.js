@@ -10,6 +10,7 @@ const modeNames = {
 const iconPaths = {
   compass: '<circle cx="12" cy="12" r="9.3"/><path d="m15.8 8.2-2.7 5-5 2.7 2.7-5 5-2.7Z"/><path d="M12 2.7v2M12 19.3v2M2.7 12h2m14.6 0h2"/>',
   globe: '<circle cx="12" cy="12" r="9.2"/><path d="M3 12h18M12 2.8c2.3 2.4 3.4 5.5 3.4 9.2s-1.1 6.8-3.4 9.2c-2.3-2.4-3.4-5.5-3.4-9.2S9.7 5.2 12 2.8Z"/><path d="M5.2 6.5h13.6M5.2 17.5h13.6"/>',
+  brain: '<path d="M12 4.1c-1.7-2-4.9-1.2-5.4 1.4-2.4.2-3.6 2.8-2.3 4.6-2 1.7-1 5 1.6 5.4.5 2.5 3.8 3.3 5.5 1.4V4.1Z" fill="#e58b51"/><path d="M12 4.1c1.7-2 4.9-1.2 5.4 1.4 2.4.2 3.6 2.8 2.3 4.6 2 1.7 1 5-1.6 5.4-.5 2.5-3.8 3.3-5.5 1.4V4.1Z" fill="#c3a55b"/><path d="M9 6.2c-.3 1.3 0 2.3 1.3 3M6.6 10.2c1.3-.4 2.4-.1 3.2 1M7.2 14.6c1.3-.8 2.5-.7 3.6.3M15 6.2c.3 1.3 0 2.3-1.3 3M17.4 10.2c-1.3-.4-2.4-.1-3.2 1M16.8 14.6c-1.3-.8-2.5-.7-3.6.3"/><circle cx="12" cy="10.8" r="1.7" fill="#f5f4ed"/><circle cx="12" cy="10.8" r=".7" fill="#2f7864"/><circle cx="8.7" cy="7.8" r="1" fill="#dbe7cf"/><circle cx="15.3" cy="7.8" r="1" fill="#f5f4ed"/><circle cx="8.7" cy="14" r="1" fill="#6fa37b"/><circle cx="15.3" cy="14" r="1" fill="#e58b51"/>',
   chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M17 6h3v3"/>',
   bookmark: '<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 3 3"/>',
@@ -111,7 +112,7 @@ async function api(path, options = {}) {
 }
 
 function appFooter() {
-  return `<footer class="app-footer"><span>Atlas · Aprende conectando ideas.</span><span>Datos: <a href="https://es.wikipedia.org/wiki/Anexo:Pa%C3%ADses" target="_blank" rel="noreferrer">Wikipedia en español</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>) · Códigos: <a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">mledoze/countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>)</span></footer>`;
+  return `<footer class="app-footer"><span>Juegos para memorizar · Aprende conectando ideas.</span><span>Datos: <a href="https://es.wikipedia.org/wiki/Anexo:Pa%C3%ADses" target="_blank" rel="noreferrer">Wikipedia en español</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>) · Códigos: <a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">mledoze/countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>)</span></footer>`;
 }
 
 function launchPerfectGameConfetti() {
@@ -148,12 +149,12 @@ function authView() {
   const registering = state.authMode === 'register';
   return `<section class="auth-layout">
     <div class="auth-story">
-      <a class="brand-lockup" href="#" aria-label="Atlas, inicio">
-        <span class="brand-emblem">${icon('compass')}</span>
-        <span><span class="brand-name">Atlas</span><span class="brand-caption">Aprender jugando</span></span>
+      <a class="brand-lockup" href="#" aria-label="Juegos para memorizar, inicio">
+        <span class="brand-emblem">${icon('brain')}</span>
+        <span><span class="brand-name">Juegos para memorizar</span><span class="brand-caption">Aprende jugando</span></span>
       </a>
       <div class="eyebrow">Un mundo de conexiones</div>
-      <h1>Conoce el mundo.<br><em>Una pregunta</em><br>a la vez.</h1>
+      <h1>Aprende jugando.<br><em>Una pregunta</em><br>a la vez.</h1>
       <p class="auth-lede">Pon a prueba lo que sabes, guarda lo que te cuesta y construye tu propio mapa de aprendizaje.</p>
       <div class="auth-coordinate"><span class="coordinate-line"></span><span>40° 25′ N &nbsp;·&nbsp; 3° 42′ O</span></div>
     </div>
@@ -195,9 +196,9 @@ function shell(content, active = state.page) {
   ].join('');
   const mobileLinks = `${mainLinks}${navLink('password', 'Cambiar contraseña', active, 'key')}${admin ? navLink('admin', 'Administración', active, 'users') : ''}<button type="button" class="nav-link" data-action="logout">${icon('logout')} Cerrar sesión</button>`;
   return `<header class="site-header">
-    <a class="brand-lockup" href="#" data-action="navigate" data-view="home" aria-label="Atlas, inicio">
-      <span class="brand-emblem">${icon('compass')}</span>
-      <span><span class="brand-name">Atlas</span><span class="brand-caption">Juego de Capitales</span></span>
+    <a class="brand-lockup" href="#" data-action="navigate" data-view="home" aria-label="Juegos para memorizar, inicio">
+      <span class="brand-emblem">${icon('brain')}</span>
+      <span><span class="brand-name">Juegos para memorizar</span><span class="brand-caption">Aprende jugando</span></span>
     </a>
     <nav class="nav-links" aria-label="Navegación principal">${mainLinks}</nav>
     <div class="header-user">
@@ -217,11 +218,11 @@ function homeView() {
   if (!dataset) return shell('<div class="empty-state"><h3>No hay conjuntos disponibles</h3></div>');
   return shell(`<section class="home-hero">
       <div class="home-hero-copy">
-        <div class="eyebrow">Tu atlas personal</div>
+        <div class="eyebrow">Tu colección personal</div>
         <h1>Hola, ${escapeHtml(state.user.username)}.</h1>
         <p>Un poco de curiosidad cada día puede llevarte muy lejos. ¿Qué te gustaría explorar ahora?</p>
       </div>
-      <div class="hero-ornament" aria-hidden="true">${icon('compass')}</div>
+      <div class="hero-ornament" aria-hidden="true">${icon('brain')}</div>
     </section>
     <div class="section-heading"><h2>Elige un conjunto</h2><p>Más colecciones llegarán pronto</p></div>
     <article class="dataset-card">

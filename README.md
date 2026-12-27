@@ -1,4 +1,4 @@
-# Juego de Capitales
+# Juegos para memorizar
 
 Aplicación web para aprender relaciones entre datos. La primera colección contiene 195 Estados miembros u observadores de Naciones Unidas, con nombres comunes en español, capitales, banderas y continentes. La aplicación está preparada para añadir otros conjuntos de datos.
 

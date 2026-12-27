@@ -4,7 +4,7 @@ import { createApp } from './app.js';
 const port = Number(process.env.PORT ?? 3000);
 const app = createApp({ trustProxy: process.env.TRUST_PROXY === 'true' });
 const server = app.listen(port, () => {
-  console.log(`Juego de Capitales disponible en http://localhost:${port}`);
+  console.log(`Juegos para memorizar disponible en http://localhost:${port}`);
 });
 
 function shutdown(signal) {

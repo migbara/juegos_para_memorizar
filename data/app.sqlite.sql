@@ -1,4 +1,4 @@
--- Plantilla de inicialización de Juego de Capitales
+-- Plantilla de inicialización de Juegos para memorizar
 -- Contiene estructura y datos maestros. No contiene usuarios, sesiones, partidas ni progreso.
 
 PRAGMA foreign_keys = ON;

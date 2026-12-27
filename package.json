@@ -1,8 +1,8 @@
 {
-  "name": "juego-de-capitales",
+  "name": "juegos-para-memorizar",
   "version": "0.1.0",
   "private": true,
-  "description": "Juego de preguntas para aprender relaciones entre datos, empezando por países y capitales.",
+  "description": "Plataforma de juegos para memorizar relaciones entre datos, empezando por países y capitales.",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",

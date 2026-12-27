@@ -39,7 +39,7 @@ test('API de capitales y cuentas', async (suite) => {
   await suite.test('sirve la interfaz, las banderas locales y un estado de salud público', async () => {
     const page = await request(app).get('/');
     assert.equal(page.status, 200);
-    assert.match(page.text, /Juego de Capitales/);
+    assert.match(page.text, /Juegos para memorizar/);
     assert.equal((await request(app).get('/app.js')).status, 200);
     assert.equal((await request(app).get('/flags/es.svg')).status, 200);
     assert.equal((await request(app).get('/api/health')).body.ok, true);
