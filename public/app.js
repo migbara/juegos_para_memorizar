@@ -114,6 +114,36 @@ function appFooter() {
   return `<footer class="app-footer"><span>Atlas · Aprende conectando ideas.</span><span>Datos: <a href="https://es.wikipedia.org/wiki/Anexo:Pa%C3%ADses" target="_blank" rel="noreferrer">Wikipedia en español</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>) · Códigos: <a href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">mledoze/countries</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>)</span></footer>`;
 }
 
+function launchPerfectGameConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const existing = document.querySelector('.confetti-layer');
+  if (existing) existing.remove();
+
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  layer.setAttribute('aria-hidden', 'true');
+
+  const colors = ['#c3a55b', '#e58b51', '#6fa37b', '#dbe7cf', '#f6efe0'];
+  const pieceCount = window.innerWidth < 600 ? 60 : 100;
+
+  for (let index = 0; index < pieceCount; index += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.setProperty('--confetti-color', colors[index % colors.length]);
+    piece.style.setProperty('--confetti-left', `${Math.random() * 100}%`);
+    piece.style.setProperty('--confetti-delay', `${Math.random() * 0.55}s`);
+    piece.style.setProperty('--confetti-duration', `${2.6 + Math.random() * 1.8}s`);
+    piece.style.setProperty('--confetti-drift', `${-90 + Math.random() * 180}px`);
+    piece.style.setProperty('--confetti-spin', `${360 + Math.random() * 900}deg`);
+    piece.style.setProperty('--confetti-size', `${6 + Math.random() * 7}px`);
+    layer.append(piece);
+  }
+
+  document.body.append(layer);
+  window.setTimeout(() => layer.remove(), 5000);
+}
+
 function authView() {
   const registering = state.authMode === 'register';
   return `<section class="auth-layout">
@@ -461,6 +491,11 @@ function render() {
   else if (state.page === 'admin') appRoot.innerHTML = adminView();
   else appRoot.innerHTML = homeView();
   bindEvents();
+  if (state.page === 'summary'
+    && state.summary?.game?.total
+    && state.summary.game.score === state.summary.game.total) {
+    launchPerfectGameConfetti();
+  }
   if (state.page === 'game' && state.game && !state.game.feedback) startTimer();
 }
 
